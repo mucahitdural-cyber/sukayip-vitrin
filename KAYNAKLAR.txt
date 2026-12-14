@@ -1,0 +1,30 @@
+Bu dosya vitrin sitesindeki her dosyanın nereden geldiğini ve lisansını yazar.
+Sitede yapay zekâ ile üretilmiş görsel yoktur.
+
+YAZI TİPLERİ (yazi/ klasörü, indirme: 14 Aralık 2026)
+  Fira Sans 400 ve 600, Fira Code 400-700 (değişken)
+  Kaynak : Google Fonts, fonts.gstatic.com (latin ve latin-ext alt kümeleri, woff2)
+  Lisans : SIL Open Font License 1.1
+  Dosyalar: fira-sans-400-latin.woff2 (23 872 B), fira-sans-400-latin-ext.woff2 (46 400 B),
+            fira-sans-600-latin.woff2 (24 844 B), fira-sans-600-latin-ext.woff2 (50 268 B),
+            fira-code-latin.woff2 (36 080 B), fira-code-latin-ext.woff2 (12 588 B)
+
+EKRAN GÖRÜNTÜLERİ (gorsel/ klasörü, alınma: 14 Aralık 2026)
+  pano.webp, kayip-raporu.webp, gelismis-sorgu.webp, arizalar.webp
+  Kaynak : Çalışan paket site (IcmeSuyuWeb, http://localhost:5276), koyu tema, yalnız okuma istekleri.
+  İşlem  : Sayfanın ana bölümü kırpıldı, WebP'ye çevrildi. İçerik değiştirilmedi.
+           Pano grafiğinin çizim animasyonu kapatılıp son hâli görüntülendi; veri aynıdır.
+           Gelişmiş sorgu ekranında "SQL metnini göster" bölümü açık hâlde görüntülendi.
+  Görüntülerdeki veri: Haziran–Kasım 2014. Tüketimler gerçek; mahalle adları, verilen su,
+           kayıp oranları ve arıza kayıtları üretilmiş.
+  Arıza ekranındaki çizimler: boru ve sayaç çizimleri proje sahibinin; vana ve hortum çizimleri
+           freesvg.org, CC0 1.0 (ayrıntı: paket sitede wwwroot/img/ariza/KAYNAKLAR.txt).
+
+SİMGELER
+  gorsel/simge.svg ve sayfa içindeki durum simgeleri elle yazılmış SVG'dir; dış kaynak yoktur.
+
+VERİ
+  Tüketim verisi: Yorkshire Water, "Daily customer meter data - local area study", Data Mill North,
+  https://datamillnorth.org/dataset/2y1yy , lisans CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Sayfadaki sayılar 14 Aralık 2026'da paket sitenin Kayıp raporu, Pano ve Gelişmiş sorgular
+  sayfalarından okundu; ana projeye ait sayılar proje sahibinin verdiği sayılardır.

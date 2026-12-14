@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!--
+  Bu dosya SuKayıp projesinin tek sayfalık vitrin sitesidir: altı bölümlük kaydırmalı anlatı.
+  Durağandır; veritabanına bağlanmaz. Paket siteye ait sayılar 14 Aralık 2026'da çalışan siteden okundu; ana projeye ait sayılar proje raporundan alındı.
+  Gerçek ölçüm ile üretilmiş veri her yerde ayrı etiketlenir.
+-->
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SuKayıp — İçme Suyu Kayıp Takibi</title>
+  <meta name="description" content="Bir mahalleye verilen suyu abone sayaçlarının toplamıyla karşılaştırıp kayıp oranını hesaplayan veritabanı projesi. Sayaç okumaları gerçek, mahalleye verilen su üretilmiştir; veri 2012–2015 dönemine aittir.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="gorsel/simge.svg" type="image/svg+xml">
+  <link rel="preload" href="yazi/fira-sans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="yazi/fira-code-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stil.css">
+  <script src="tema.js"></script>
+  <script src="betik.js" defer></script>
+</head>
+<body>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
+
+  <!-- Durum ve gezinti simgeleri: tek yerde tanımlanır, sayfada <use> ile çağrılır. -->
+  <svg class="simge-deposu" aria-hidden="true" focusable="false">
+    <symbol id="i-normal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-yuksek" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.1v.4"/></symbol>
+    <symbol id="i-kritik" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+    <symbol id="i-dis" viewBox="0 0 24 24"><path d="M14 5h5v5"/><path d="M19 5 10 14"/><path d="M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4"/></symbol>
+    <symbol id="i-gunes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-ay" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  </svg>
+
+  <header class="ray">
+    <a class="marka" href="#giris">SuKayıp</a>
+    <nav class="gezinti" aria-label="Bölümler">
+      <ol>
+        <li><a href="#giris"><span class="gezinti-no">1</span><span class="gezinti-ad">Giriş</span></a></li>
+        <li><a href="#sorun"><span class="gezinti-no">2</span><span class="gezinti-ad">Sorun</span></a></li>
+        <li><a href="#veri"><span class="gezinti-no">3</span><span class="gezinti-ad">Veri</span></a></li>
+        <li><a href="#cozum"><span class="gezinti-no">4</span><span class="gezinti-ad">Çözüm</span></a></li>
+        <li><a href="#kanit"><span class="gezinti-no">5</span><span class="gezinti-ad">Kanıt</span></a></li>
+        <li><a href="#kapanis"><span class="gezinti-no">6</span><span class="gezinti-ad">Kapanış</span></a></li>
+      </ol>
+    </nav>
+    <button class="tema-dugme" type="button" aria-pressed="false">
+      <svg class="simge" aria-hidden="true" focusable="false"><use href="#i-gunes"/></svg>
+      <span class="tema-dugme-yazi">Açık tema</span>
+    </button>
+  </header>
+
+  <main id="icerik">
+
+    <!-- 1. Giriş: projenin tek işi olan çıkarma işlemi, sitenin kendi sayılarıyla. -->
+    <section class="bolum bolum--giris" id="giris" aria-labelledby="giris-baslik">
+      <p class="proje-adi">İçme Suyu Kayıp Takibi</p>
+      <h1 id="giris-baslik">Verilen su eksi okunan su.</h1>
+      <p class="giris-metni">Bir mahalleye verilen suyu, o mahalledeki abone sayaçlarından okunan suyla karşılaştıran bir veritabanı ve web sitesi. Aradaki fark kayıp sudur. Veritabanı Yönetim Sistemleri dersi dönem projesi.</p>
+
+      <table class="hesap">
+        <caption>Örnek hesap: Cumhuriyet (üretilmiş mahalle adı), Kasım 2014, paket site.</caption>
+        <tbody>
+          <tr class="sirali">
+            <th scope="row">Mahalleye verilen su <span class="kaynak-notu kaynak-notu--uretilmis">üretilmiş</span></th>
+            <td>140,0 m³</td>
+          </tr>
+          <tr class="sirali">
+            <th scope="row">Sayaçlardan okunan su <span class="kaynak-notu kaynak-notu--gercek">gerçek sayaç okumalarının toplamı</span></th>
+            <td><span class="isaret" aria-hidden="true">−</span>86,8 m³</td>
+          </tr>
+          <tr class="sirali hesap-sonuc">
+            <th scope="row">Kayıp</th>
+            <td>53,2 m³</td>
+          </tr>
+          <tr class="sirali">
+            <th scope="row">Kayıp oranı <span class="kaynak-notu kaynak-notu--uretilmis">verilen su üretilmiş olduğu için üretilmiş</span></th>
+            <td>%38,00
+              <span class="durum durum--kritik"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-kritik"/></svg>Kritik</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2. Sorun: kayıp nedir, nasıl ölçülür. -->
+    <section class="bolum" id="sorun" aria-labelledby="sorun-baslik">
+      <h2 id="sorun-baslik" class="belir">Suyun bir kısmı sayaca ulaşmaz</h2>
+      <p class="belir">Şebekeye verilen suyun bir bölümü boru kaçağı, vana arızası, kaçak kullanım ya da bozuk sayaç yüzünden hiçbir abonenin sayacından geçmez. Kaybın hangi mahallede olduğunu görmek için iki ölçüm yan yana konur: mahallenin girişindeki sayaç ve o mahalledeki abone sayaçlarının toplamı.</p>
+
+      <div class="formul belir" role="group" aria-label="Kayıp hesabının formülleri">
+        <p>Kayıp = Verilen su − Sayaçlardan okunan su</p>
+        <p>Kayıp oranı (%) = Kayıp × 100 ÷ Verilen su</p>
+      </div>
+
+      <p class="belir">Site her mahallenin oranını üç durumdan birine yerleştirir:</p>
+      <ul class="esikler belir">
+        <li><span class="durum durum--normal"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-normal"/></svg>Normal</span> %15'in altı</li>
+        <li><span class="durum durum--yuksek"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-yuksek"/></svg>Yüksek</span> %15 ve üstü</li>
+        <li><span class="durum durum--kritik"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-kritik"/></svg>Kritik</span> %25 ve üstü</li>
+      </ul>
+    </section>
+
+    <!-- 3. Veri: gerçek ölçüm ile üretilmiş kısmın ayrımı. Düz çizgi gerçek, kesikli çizgi üretilmiş. -->
+    <section class="bolum" id="veri" aria-labelledby="veri-baslik">
+      <h2 id="veri-baslik" class="belir">Hangi veri gerçek, hangisi üretilmiş</h2>
+      <p class="belir">Sayaç okumaları gerçek ölçümdür; İngiltere'deki su idaresi Yorkshire Water tarafından açık veri olarak yayımlanmıştır. Bu veri setinde mahalleye verilen su yoktur. O yüzden verilen su üretilmiş, ona bağlı olan kayıp oranları da üretilmiştir. Veri geçmişe aittir; sitede güncel ölçüm yoktur.</p>
+
+      <div class="ayrim belir">
+        <section class="ayrim-sutun ayrim-sutun--gercek" aria-labelledby="gercek-baslik">
+          <h3 id="gercek-baslik">Gerçek</h3>
+          <p class="buyuk-sayi">1.854.105</p>
+          <p class="buyuk-sayi-notu">günlük sayaç okuması. Ana proje, Nisan 2012 – Mart 2015.</p>
+          <ul>
+            <li>Ana projede 2 bölge, 6 mahalle, 2157 abone ve sayaç.</li>
+            <li>Paket sitede 56 sayacın Haziran–Kasım 2014 aylık tüketimi: 335 okuma.</li>
+            <li>Kaynak: Yorkshire Water, Data Mill North, CC BY 4.0.</li>
+          </ul>
+        </section>
+        <section class="ayrim-sutun ayrim-sutun--uretilmis" aria-labelledby="uretilmis-baslik">
+          <h3 id="uretilmis-baslik">Üretilmiş</h3>
+          <ul>
+            <li>Abone adları ve adresleri.</li>
+            <li>Mahalle adları. Ölçümler bu adları taşıyan hiçbir mahalleye ait değildir.</li>
+            <li>Mahalleye verilen su.</li>
+            <li>Kayıp oranları. Örnek: Cumhuriyet, Kasım 2014, %38,00.</li>
+            <li>Arıza kayıtları ve sayaç değişimleri.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- 4. Çözüm: şema, kurallar ve üç gelişmiş sorgu. SQL metinleri siteden birebir alınmıştır. -->
+    <section class="bolum" id="cozum" aria-labelledby="cozum-baslik">
+      <h2 id="cozum-baslik" class="belir">Veritabanı hesabı nasıl yapıyor</h2>
+      <p class="belir">Kayıp oranı hiçbir tabloda saklanmaz. Türetilmiş bir değerdir; <code>vw_MahalleDonemKayip</code> görünümü (view) her sorguda verilen su ile okunan sudan yeniden hesaplar. Böylece bir okuma düzeltildiğinde oran kendiliğinden doğru kalır.</p>
+
+      <h3 class="belir">Kurallar veritabanının içinde</h3>
+      <ul class="kurallar belir">
+        <li>Okuma, <code>sp_AboneOkumaEkle</code> saklı yordamıyla (stored procedure) girilir. Yordam aynı sayacın aynı döneme ikinci okumasını, sayacın henüz takılı olmadığı bir döneme okumayı ve ilk endeksten küçük son endeksi reddeder.</li>
+        <li>Girilmiş bir okuma değiştirilirse <code>trg_AboneOkuma_Degisiklik</code> tetikleyicisi (trigger) değişikliği <code>OkumaDegisiklikKaydi</code> tablosuna yazar.</li>
+        <li>Arıza görseli veritabanında ikili alanda tutulur: <code>Ariza.Fotograf</code>, <code>varbinary(max)</code>.</li>
+      </ul>
+
+      <h3 class="belir">Paket sitenin şeması: 10 tablo</h3>
+      <ul class="tablolar belir">
+        <li><code>Mahalle</code><span>Mahalleler.</span></li>
+        <li><code>AboneTuru</code><span>Konut, işyeri, resmî kurum gibi abone türleri.</span></li>
+        <li><code>Abone</code><span>Aboneler. Bağlı: Mahalle, AboneTuru.</span></li>
+        <li><code>AboneSayaci</code><span>Aboneye takılan sayaç, takılma ve sökülme tarihi. Bağlı: Abone.</span></li>
+        <li><code>GirisSayaci</code><span>Mahalle girişindeki sayaç. Bağlı: Mahalle.</span></li>
+        <li><code>Donem</code><span>Aylık dönemler.</span></li>
+        <li><code>AboneOkuma</code><span>Abone sayacının dönem okuması. Bağlı: AboneSayaci, Donem.</span></li>
+        <li><code>GirisOkuma</code><span>Mahalleye verilen su. Bağlı: GirisSayaci, Donem.</span></li>
+        <li><code>Ariza</code><span>Arıza kaydı ve görseli. Bağlı: Mahalle.</span></li>
+        <li><code>OkumaDegisiklikKaydi</code><span>Okuma düzeltmelerinin kaydı. Tetikleyici yazar.</span></li>
+      </ul>
+
+      <h3 class="belir">Üç gelişmiş sorgu</h3>
+      <p class="belir">Sitede ekleme, silme ve güncelleme dışında 10 hazır sorgu var. Üçünün SQL metni aşağıda, siteden değiştirilmeden alındı. Sonuçlar paket sitenin Haziran–Kasım 2014 verisine aittir.</p>
+
+      <details class="sorgu belir" open>
+        <summary>PIVOT: her ay bir sütun</summary>
+        <p>Her mahalle bir satır, her ay bir sütun; hücrede kayıp oranı. Sonuç 5 satır. İlk satır Cumhuriyet: 12, 13, 24, 31, 36, 38.</p>
+        <pre tabindex="0" role="region" aria-label="PIVOT sorgusunun SQL metni"><code>SELECT MahalleAdi,
+       [2014-06] AS Haziran, [2014-07] AS Temmuz, [2014-08] AS Agustos,
+       [2014-09] AS Eylul,   [2014-10] AS Ekim,   [2014-11] AS Kasim
+FROM (SELECT MahalleAdi, DonemAdi, KayipOrani
+      FROM dbo.vw_MahalleDonemKayip) AS kaynak
+PIVOT (MAX(KayipOrani) FOR DonemAdi IN
+       ([2014-06], [2014-07], [2014-08], [2014-09], [2014-10], [2014-11])) AS p
+ORDER BY Kasim DESC;</code></pre>
+      </details>
+
+      <details class="sorgu belir">
+        <summary>ROLLUP: ara toplam ve genel toplam</summary>
+        <p>Mahalle ve abone türüne göre altı aylık tüketim; her mahallenin ara toplamı ve en altta genel toplam. <code>GROUPING(sütun) = 1</code> ise o satır bir toplam satırıdır. Sonuç 21 satır.</p>
+        <pre tabindex="0" role="region" aria-label="ROLLUP sorgusunun SQL metni"><code>SELECT CASE WHEN GROUPING(m.MahalleAdi) = 1 THEN N'GENEL TOPLAM' ELSE m.MahalleAdi END AS Mahalle,
+       CASE WHEN GROUPING(t.TurAdi) = 1 AND GROUPING(m.MahalleAdi) = 0 THEN N'Mahalle toplamı'
+            ELSE t.TurAdi END AS AboneTuru,
+       SUM(ao.Tuketim) AS AltiAylikTuketim
+FROM dbo.AboneOkuma  AS ao
+JOIN dbo.AboneSayaci AS s ON s.AboneSayaciId = ao.AboneSayaciId
+JOIN dbo.Abone       AS a ON a.AboneId       = s.AboneId
+JOIN dbo.Mahalle     AS m ON m.MahalleId     = a.MahalleId
+JOIN dbo.AboneTuru   AS t ON t.AboneTuruId   = a.AboneTuruId
+GROUP BY ROLLUP (m.MahalleAdi, t.TurAdi)
+ORDER BY GROUPING(m.MahalleAdi), m.MahalleAdi, GROUPING(t.TurAdi), t.TurAdi;</code></pre>
+      </details>
+
+      <details class="sorgu belir">
+        <summary>CROSS APPLY: her mahallenin en kötü ayı</summary>
+        <p><code>CROSS APPLY</code>, soldaki her mahalle için sağdaki tablo döndüren fonksiyonu çalıştırır. Sonuç 5 satır. İlk satır Cumhuriyet: dönem 2014-11, kayıp oranı %38 (üretilmiş).</p>
+        <pre tabindex="0" role="region" aria-label="CROSS APPLY sorgusunun SQL metni"><code>SELECT m.MahalleAdi, enKotu.DonemAdi, enKotu.KayipOrani,
+       dbo.fn_KayipOrani(enKotu.VerilenSu, enKotu.FaturalananSu) AS FonksiyonlaHesap
+FROM dbo.Mahalle AS m
+CROSS APPLY (SELECT TOP (1) *
+             FROM dbo.fn_MahalleKayipGecmisi(m.MahalleId)
+             ORDER BY KayipOrani DESC) AS enKotu
+ORDER BY enKotu.KayipOrani DESC;</code></pre>
+      </details>
+    </section>
+
+    <!-- 5. Kanıt: çalışan sitenin ekran görüntüleri ve sitenin hesapladığı oranın grafiği. -->
+    <section class="bolum" id="kanit" aria-labelledby="kanit-baslik">
+      <h2 id="kanit-baslik" class="belir">Çalışan siteden dört ekran</h2>
+      <p class="belir">Görüntüler 14 Aralık 2026'da çalışan paket siteden alındı. Ekranlardaki veri Haziran–Kasım 2014 dönemine aittir. Tüketimler gerçek ölçümdür; mahalle adları, verilen su, kayıp oranları ve arıza kayıtları üretilmiştir.</p>
+
+      <figure class="ekran belir">
+        <img src="gorsel/pano.webp" width="1600" height="1055" loading="lazy" decoding="async"
+             alt="Pano ekranı. Üstte Kasım 2014 için kritik kayıp uyarısı, dört özet kutusu, beş mahallenin aylık kayıp oranı çizgi grafiği ve Kasım 2014 mahalle sıralaması tablosu.">
+        <figcaption>Pano. Paket site, Haziran–Kasım 2014 verisi. <a href="gorsel/pano.webp">Tam boyutta aç</a></figcaption>
+      </figure>
+
+      <figure class="ekran belir">
+        <img src="gorsel/kayip-raporu.webp" width="1600" height="902" loading="lazy" decoding="async"
+             alt="Dönem kayıp raporu ekranı. Kasım 2014 için beş mahallenin verilen su, faturalanan su, kayıp ve kayıp oranı; Cumhuriyet yüzde 38,00 ile Kritik, Fatih yüzde 22,59 ile Yüksek.">
+        <figcaption>Dönem kayıp raporu. Paket site, Kasım 2014. Girişteki örnek hesabın sayıları bu ekrandan alındı. <a href="gorsel/kayip-raporu.webp">Tam boyutta aç</a></figcaption>
+      </figure>
+
+      <figure class="ekran ekran--dar belir">
+        <img src="gorsel/gelismis-sorgu.webp" width="1542" height="1394" loading="lazy" decoding="async"
+             alt="Gelişmiş sorgular ekranından PIVOT sorgusu. Üstte SQL metni, altta beş mahallenin Haziran'dan Kasım'a kayıp oranları tablosu.">
+        <figcaption>Gelişmiş sorgu: PIVOT. Paket site, Haziran–Kasım 2014 verisi. <a href="gorsel/gelismis-sorgu.webp">Tam boyutta aç</a></figcaption>
+      </figure>
+
+      <figure class="ekran belir">
+        <img src="gorsel/arizalar.webp" width="1600" height="811" loading="lazy" decoding="async"
+             alt="Arıza kayıtları ekranı. Boru kaçağı, kaçak kullanım, sayaç arızası ve vana arızası türünde beş kayıt; her kaydın yanında tür çizimi, mahalle, tarih ve açık ya da onarıldı durumu.">
+        <figcaption>Arıza kayıtları. Paket site; kayıtlar üretilmiştir. Görseller çizimdir, fotoğraf değildir: boru ve sayaç çizimleri proje sahibinindir, vana ve hortum çizimleri freesvg.org kaynaklıdır (CC0). <a href="gorsel/arizalar.webp">Tam boyutta aç</a></figcaption>
+      </figure>
+
+      <h3 class="belir">Sitenin hesapladığı oran, üretilmiş veriyle</h3>
+      <figure class="grafik belir" id="grafik">
+        <figcaption class="grafik-baslik">Cumhuriyet mahallesinde aylık kayıp oranı, Haziran–Kasım 2014 (üretilmiş veri, paket site)</figcaption>
+
+        <!-- Geniş ekran çizimi. Nokta biçimi durumu gösterir: daire Normal, üçgen Yüksek, kare Kritik. -->
+        <svg class="grafik-cizim grafik-cizim--genis" viewBox="0 0 720 372" role="img" aria-labelledby="grafik-ad-genis grafik-ozet">
+          <title id="grafik-ad-genis">Çizgi grafik: Cumhuriyet mahallesinde kayıp oranı, Haziran–Kasım 2014, üretilmiş veri</title>
+          <g class="grafik-izgara">
+            <line x1="66" x2="620" y1="330" y2="330"/><line x1="66" x2="620" y1="255" y2="255"/>
+            <line x1="66" x2="620" y1="180" y2="180"/><line x1="66" x2="620" y1="105" y2="105"/>
+            <line x1="66" x2="620" y1="30" y2="30"/>
+          </g>
+          <g class="grafik-eksen" text-anchor="end">
+            <text x="58" y="335">%0</text><text x="58" y="260">%10</text><text x="58" y="185">%20</text>
+            <text x="58" y="110">%30</text><text x="58" y="35">%40</text>
+          </g>
+          <g class="grafik-eksen" text-anchor="middle">
+            <text x="70" y="358">Haz 2014</text><text x="178" y="358">Tem 2014</text><text x="286" y="358">Ağu 2014</text>
+            <text x="394" y="358">Eyl 2014</text><text x="502" y="358">Eki 2014</text><text x="610" y="358">Kas 2014</text>
+          </g>
+          <g class="grafik-esik">
+            <line x1="66" x2="620" y1="217.5" y2="217.5"/><line x1="66" x2="620" y1="142.5" y2="142.5"/>
+            <text x="616" y="210" text-anchor="end">Yüksek eşiği %15</text>
+            <text x="616" y="135" text-anchor="end">Kritik eşiği %25</text>
+          </g>
+          <path class="grafik-cizgi" pathLength="1" d="M70 240 L178 232.5 L286 150 L394 97.5 L502 60 L610 45"/>
+          <g class="grafik-nokta">
+            <circle class="nokta--normal" cx="70" cy="240" r="6"/>
+            <circle class="nokta--normal" cx="178" cy="232.5" r="6"/>
+            <path class="nokta--yuksek" d="M286 142 L294 156 L278 156 Z"/>
+            <rect class="nokta--kritik" x="388" y="91.5" width="12" height="12"/>
+            <rect class="nokta--kritik" x="496" y="54" width="12" height="12"/>
+            <rect class="nokta--kritik" x="604" y="39" width="12" height="12"/>
+          </g>
+          <g class="grafik-deger">
+            <text x="80" y="263">%12</text><text x="178" y="258" text-anchor="middle">%13</text>
+            <text x="300" y="172">%24</text><text x="382" y="90" text-anchor="end">%31</text>
+            <text x="490" y="52" text-anchor="end">%36</text><text x="626" y="66">%38</text>
+            <text class="grafik-seri-adi" x="626" y="42">Cumhuriyet</text>
+          </g>
+        </svg>
+
+        <!-- Dar ekran çizimi: aynı veri, telefonda okunacak yazı boyutuyla. -->
+        <svg class="grafik-cizim grafik-cizim--dar" viewBox="0 0 312 286" role="img" aria-labelledby="grafik-ad-dar grafik-ozet">
+          <title id="grafik-ad-dar">Çizgi grafik: Cumhuriyet mahallesinde kayıp oranı, Haziran–Kasım 2014, üretilmiş veri</title>
+          <g class="grafik-izgara"><line x1="32" x2="276" y1="250" y2="250"/><line x1="32" x2="276" y1="193.5" y2="193.5"/><line x1="32" x2="276" y1="137" y2="137"/><line x1="32" x2="276" y1="80.5" y2="80.5"/><line x1="32" x2="276" y1="24" y2="24"/></g>
+          <g class="grafik-eksen" text-anchor="end"><text x="28" y="254">%0</text><text x="28" y="197.5">%10</text><text x="28" y="141">%20</text><text x="28" y="84.5">%30</text><text x="28" y="28">%40</text></g>
+          <g class="grafik-eksen" text-anchor="middle"><text x="36" y="272">Haz</text><text x="82.4" y="272">Tem</text><text x="128.8" y="272">Ağu</text><text x="175.2" y="272">Eyl</text><text x="221.6" y="272">Eki</text><text x="268" y="272">Kas</text></g>
+          <g class="grafik-esik"><line x1="32" x2="276" y1="165.25" y2="165.25"/><line x1="32" x2="276" y1="108.75" y2="108.75"/><text x="274" y="159.25" text-anchor="end">Yüksek eşiği %15</text><text x="274" y="102.75" text-anchor="end">Kritik eşiği %25</text></g>
+          <path class="grafik-cizgi" pathLength="1" d="M36 182.2 L82.4 176.55 L128.8 114.4 L175.2 74.85 L221.6 46.6 L268 35.3"/>
+          <g class="grafik-nokta"><circle class="nokta--normal" cx="36" cy="182.2" r="5"/><circle class="nokta--normal" cx="82.4" cy="176.55" r="5"/><path class="nokta--yuksek" d="M128.8 107.4 L135.8 119.4 L121.8 119.4 Z"/><rect class="nokta--kritik" x="170.2" y="69.85" width="10" height="10"/><rect class="nokta--kritik" x="216.6" y="41.6" width="10" height="10"/><rect class="nokta--kritik" x="263" y="30.3" width="10" height="10"/></g>
+          <g class="grafik-deger"><text x="42" y="201.2" text-anchor="start">%12</text><text x="88.4" y="195.55" text-anchor="start">%13</text><text x="137.8" y="131.4" text-anchor="start">%24</text><text x="167.2" y="69.85" text-anchor="end">%31</text><text x="213.6" y="41.6" text-anchor="end">%36</text><text x="277" y="51.3" text-anchor="start">%38</text><text class="grafik-seri-adi" x="308" y="16" text-anchor="end">Cumhuriyet</text></g>
+        </svg>
+
+        <ul class="grafik-aciklama" aria-label="Nokta biçimlerinin anlamı">
+          <li><svg class="simge-nokta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle class="nokta--normal" cx="8" cy="8" r="6"/></svg>Normal</li>
+          <li><svg class="simge-nokta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="nokta--yuksek" d="M8 1.5 15 14.5H1Z"/></svg>Yüksek</li>
+          <li><svg class="simge-nokta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect class="nokta--kritik" x="2" y="2" width="12" height="12"/></svg>Kritik</li>
+        </ul>
+
+        <p class="grafik-ozet" id="grafik-ozet">Oran Haziran 2014'te %12 iken Ağustos'ta %24 ile Yüksek eşiğini, Eylül'de %31 ile Kritik eşiğini geçti ve Kasım 2014'te %38'e çıktı.</p>
+
+        <div class="tablo-kutu">
+          <table class="veri-tablosu">
+            <caption>Grafiğin verisi: Cumhuriyet, paket site, üretilmiş</caption>
+            <thead>
+              <tr><th scope="col">Dönem</th><th scope="col" class="sayi">Kayıp oranı</th><th scope="col">Durum</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Haziran 2014</th><td class="sayi">%12,00</td><td><span class="durum durum--normal"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-normal"/></svg>Normal</span></td></tr>
+              <tr><th scope="row">Temmuz 2014</th><td class="sayi">%13,00</td><td><span class="durum durum--normal"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-normal"/></svg>Normal</span></td></tr>
+              <tr><th scope="row">Ağustos 2014</th><td class="sayi">%24,00</td><td><span class="durum durum--yuksek"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-yuksek"/></svg>Yüksek</span></td></tr>
+              <tr><th scope="row">Eylül 2014</th><td class="sayi">%31,00</td><td><span class="durum durum--kritik"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-kritik"/></svg>Kritik</span></td></tr>
+              <tr><th scope="row">Ekim 2014</th><td class="sayi">%36,00</td><td><span class="durum durum--kritik"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-kritik"/></svg>Kritik</span></td></tr>
+              <tr><th scope="row">Kasım 2014</th><td class="sayi">%38,00</td><td><span class="durum durum--kritik"><svg class="simge" aria-hidden="true" focusable="false"><use href="#i-kritik"/></svg>Kritik</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </figure>
+    </section>
+
+    <!-- 6. Kapanış: kaynak, lisans, yapılan değişiklikler ve kullanılan teknoloji. -->
+    <section class="bolum" id="kapanis" aria-labelledby="kapanis-baslik">
+      <h2 id="kapanis-baslik" class="belir">Kaynak ve lisans</h2>
+      <p class="belir">Tüketim verisi: Yorkshire Water, “Daily customer meter data - local area study”, Data Mill North. Lisans: Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0).</p>
+      <ul class="baglantilar belir">
+        <li><a href="https://datamillnorth.org/dataset/2y1yy" rel="noopener">Veri setinin sayfası (datamillnorth.org)<svg class="simge" aria-hidden="true" focusable="false"><use href="#i-dis"/></svg></a></li>
+        <li><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Lisans metni (creativecommons.org)<svg class="simge" aria-hidden="true" focusable="false"><use href="#i-dis"/></svg></a></li>
+      </ul>
+      <p class="belir">Veride yapılan değişiklikler: ana projede veri temizlendi ve tablolara bölündü; paket sitede günlük ölçümler aylık toplama çevrildi; abone, mahalle, verilen su ve arıza bilgileri üretilerek eklendi.</p>
+      <p class="belir">Proje Microsoft SQL Server, ASP.NET Core MVC, Entity Framework Core ve Chart.js ile yazıldı. Bu sayfa durağandır ve veritabanına bağlanmaz; paket siteye ait sayılar 14 Aralık 2026'da çalışan siteden okundu, ana projeye ait sayılar proje raporundan alındı.</p>
+      <p class="belir"><a href="#giris">Başa dön</a></p>
+    </section>
+
+  </main>
+</body>
+</html>
